@@ -22,8 +22,40 @@ Bars are green, then amber at the "caution" level, then red at the "alert" level
 | :--- | :--- |
 | `statusline.mjs` | The script. Claude Code passes it session JSON on stdin; it prints the two lines. |
 | `statusline.json` | The color thresholds (percentages) for each bar. Optional: missing means 50/75. |
+| `install.ps1` | The Windows installer (see below). |
 
 ## Install
+
+You need [Node](https://nodejs.org). Then, in PowerShell:
+
+**For all your projects:**
+
+```powershell
+irm https://raw.githubusercontent.com/c-nickerson/claude-statusbar/main/install.ps1 | iex
+```
+
+**For one project:**
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/c-nickerson/claude-statusbar/main/install.ps1))) -Project C:\path\to\project
+```
+
+Restart Claude Code and the status line appears under the input box.
+
+The installer:
+
+- puts `statusline.mjs` and `statusline.json` in `~/.claude/` (or `<project>/.claude/`).
+  An existing `statusline.json` is kept, so your thresholds survive a reinstall.
+- sets `statusLine` in that folder's `settings.json`. Your other settings are kept, and
+  the previous file is saved as `settings.json.bak`.
+
+Running it again updates the script to the latest version. From a clone of this repo, run
+`powershell -ExecutionPolicy Bypass -File install.ps1` (add `-Project <path>` for one project);
+it copies the clone's files instead of downloading them.
+
+A project's `statusLine` setting wins over the one in `~/.claude/settings.json`.
+
+### Install by hand (any system)
 
 Copy `statusline.mjs` and `statusline.json` into a `.claude` folder, then point a
 settings file at the script. `statusline.json` must sit beside the script.
@@ -39,13 +71,13 @@ settings file at the script. `statusline.json` must sit beside the script.
 }
 ```
 
-**For every project** (`~/.claude/settings.json`):
+**For every project** (`~/.claude/settings.json`), with the full path to the script:
 
 ```json
 {
   "statusLine": {
     "type": "command",
-    "command": "node \"$HOME/.claude/statusline.mjs\""
+    "command": "node \"/home/you/.claude/statusline.mjs\""
   }
 }
 ```
