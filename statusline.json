@@ -1,0 +1,10 @@
+{
+  "contextWindow": {
+    "caution": 50,
+    "alert": 75
+  },
+  "fiveHourLimit": {
+    "caution": 50,
+    "alert": 75
+  }
+}

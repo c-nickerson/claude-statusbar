@@ -1,0 +1,3 @@
+# Store and check out text files with LF (Unix) line endings on every machine,
+# whatever core.autocrlf is set to. Keeps scripts working under Git Bash.
+* text=auto eol=lf
